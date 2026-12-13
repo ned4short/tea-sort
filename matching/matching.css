@@ -1,0 +1,57 @@
+/* Tea Party Matching Game – builds on ../style.css */
+.board-area .toolbar { margin-bottom: 8px; }
+.chip[aria-pressed="true"] { box-shadow: 0 0 0 2px rgba(47,107,79,.25); }
+a.chip { text-decoration: none; color: var(--ink); display: inline-flex; align-items: center; }
+.hint-wrap { position: relative; display: inline-flex; }
+.hint-toast { position: absolute; left: 50%; top: -26px; transform: translateX(-50%); background: var(--gold); color: #2a1d02;
+  font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 999px; white-space: nowrap; animation: toastUp 1.2s ease-out both; }
+@keyframes toastUp { from { opacity: 0; transform: translate(-50%, 6px); } 20% { opacity: 1; transform: translate(-50%, 0); } to { opacity: 0; transform: translate(-50%, -8px); } }
+
+.card-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 560px; margin: 6px auto 18px; }
+.mcard { position: relative; aspect-ratio: 1 / 1; border: 0; padding: 0; background: none; cursor: pointer; perspective: 700px;
+  font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+.mcard-inner { position: absolute; inset: 0; transition: transform .38s ease; transform-style: preserve-3d; }
+.mcard.up .mcard-inner { transform: rotateY(180deg); }
+.mcard-back, .mcard-front { position: absolute; inset: 0; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 4px 12px rgba(60,45,20,.14); }
+.mcard-back { background: var(--accent); color: var(--cup-gold-hi); font: 600 clamp(26px, 6vw, 38px) var(--font-display);
+  border: 3px solid var(--cup-gold); background-image: radial-gradient(circle at 30% 25%, rgba(255,255,255,.14), transparent 55%); }
+.mcard-front { transform: rotateY(180deg); background: var(--porcelain); border: 3px solid var(--cup-gold); padding: 6px;
+  text-align: center; font-weight: 700; font-size: clamp(11px, 2.6vw, 16px); line-height: 1.2; color: var(--ink); overflow-wrap: anywhere; }
+.mcard.benefit .mcard-front { font-weight: 600; font-style: italic; color: var(--ink-soft); background: var(--bg-2); }
+.mcard:hover:not(:disabled) .mcard-back { filter: brightness(1.08); }
+.mcard:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 12px; }
+.mcard.flipped .mcard-front { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(47,107,79,.3); }
+.mcard.matched .mcard-front { background: #e3f1e7; border-color: #3c8a5f; color: #1f4f35; }
+.mcard.mismatch .mcard-front { border-color: #c0392b; animation: wobble .35s; }
+.mcard.hint .mcard-front { border-color: var(--cup-gold-hi); box-shadow: 0 0 0 4px rgba(233,200,90,.7); }
+.mcard.matched { cursor: default; }
+.mcard.celebrate { animation: pop .6s ease; }
+/* Easier: every card face up; cards not yet picked look ready to tap */
+.card-board.easier .mcard.hidden .mcard-front { border-color: rgba(197,160,40,.55); }
+@keyframes wobble { 0%,100% { transform: rotateY(180deg) translateX(0); } 25% { transform: rotateY(180deg) translateX(-4px); } 75% { transform: rotateY(180deg) translateX(4px); } }
+@keyframes pop { 0%,100% { transform: scale(1); } 40% { transform: scale(1.08); } }
+@media (prefers-color-scheme: dark) {
+  .mcard.matched .mcard-front { background: #1f3a2a; color: #cdeed9; border-color: #5fb683; }
+}
+@media (prefers-reduced-motion: reduce) { .mcard-inner { transition: none; } .mcard.celebrate, .mcard.mismatch .mcard-front { animation: none; } }
+
+.scores-panel h2 { font-size: 20px; margin: 0; }
+.scores-sub { margin: 2px 0 10px; color: var(--ink-soft); font-size: 14px; }
+.score-list { list-style: none; padding: 0 !important; margin: 0; }
+.score-list li { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; margin: 4px 0; background: var(--bg); }
+.score-list li.mine { outline: 2px solid var(--gold); }
+.score-list li.empty { display: block; color: var(--ink-soft); background: none; padding: 4px 0; }
+.score-list .medal { font-size: 18px; text-align: center; }
+.score-list .sname { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.score-list .sdetail { color: var(--ink-soft); font-size: 14px; white-space: nowrap; }
+.scores-note, .small-print { font-size: 13px; color: var(--ink-soft); margin: 10px 0 0; }
+.scores-panel { margin-bottom: 16px; }
+
+.win-best { font-weight: 700; color: var(--ink) !important; }
+.name-form { margin: 6px 0 12px; text-align: left; }
+.name-form label { display: block; font-size: 14px; color: var(--ink-soft); margin-bottom: 6px; }
+.name-row { display: flex; gap: 8px; }
+.name-row input { flex: 1; min-width: 0; font: inherit; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--glass-edge); background: var(--porcelain); color: var(--ink); }
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 60; display: none; }
+@media (max-width: 420px) { .card-board { gap: 7px; } .mcard-front { padding: 4px; } }

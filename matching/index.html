@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script async src="https://nedtraffic.replit.app/api/tracker.js" data-site="439bd1c2-f72c-4d14-81dc-ada761cb3c0f"></script>
+  <title>Tea Party Matching Game – Free Tea Memory Game Online</title>
+  <meta name="description" content="Flip the cards and match pairs of teas, from Classic Chai and Rooibos to Hibiscus and Peppermint. Switch to Benefits of Tea mode to pair each tea with what it's known for. Free in your browser.">
+  <link rel="canonical" href="https://teasort.nedwebservices.com/matching/">
+  <meta name="theme-color" content="#2f6b4f">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tea Sort Puzzle">
+  <meta property="og:title" content="Tea Party Matching Game">
+  <meta property="og:description" content="A free tea memory game. Match pairs of teas, or match each tea to what it's known for.">
+  <meta property="og:url" content="https://teasort.nedwebservices.com/matching/">
+  <meta property="og:image" content="https://teasort.nedwebservices.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tea Party Matching Game">
+  <meta name="twitter:description" content="A free tea memory game. Match pairs of teas, or match each tea to what it's known for.">
+  <meta name="twitter:image" content="https://teasort.nedwebservices.com/og-image.png">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap">
+  <link rel="stylesheet" href="../style.css?v=15">
+  <link rel="stylesheet" href="matching.css?v=1">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"VideoGame","name":"Tea Party Matching Game","url":"https://teasort.nedwebservices.com/matching/","description":"Free tea memory game. Match pairs of teas, or match each tea to what it's known for.","genre":"Puzzle","gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","image":"https://teasort.nedwebservices.com/og-image.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Ned Games","url":"https://www.nedairfilters.com/games"}}
+  </script>
+</head>
+<body>
+  <header class="site-header wrap">
+    <h1>Tea Party Matching Game</h1>
+    <p class="tagline" id="modeTagline">Match each pair of tea types</p>
+  </header>
+
+  <main class="wrap">
+    <section class="board-area" aria-label="Game">
+      <div class="toolbar" role="group" aria-label="Game mode">
+        <button class="chip mode-btn" type="button" data-mode="types" aria-pressed="true">🍃 Types of Tea</button>
+        <button class="chip mode-btn" type="button" data-mode="benefits" aria-pressed="false">🍵 Benefits of Tea</button>
+        <a class="chip" href="../">Tea Sort Puzzle</a>
+      </div>
+      <div class="toolbar" role="group" aria-label="Difficulty level">
+        <span class="stat">Difficulty:</span>
+        <button class="chip diff-btn" type="button" data-diff="regular" aria-pressed="true">Regular</button>
+        <button class="chip diff-btn" type="button" data-diff="easier" aria-pressed="false">Easier</button>
+      </div>
+      <div class="toolbar" role="toolbar" aria-label="Game controls">
+        <span class="stat">⏱ <b id="timer">0:00</b></span>
+        <span class="stat">Moves <b id="moves">0</b></span>
+        <span class="stat">Pairs <b id="pairs">0/8</b></span>
+        <span class="hint-wrap">
+          <button class="chip" id="hintBtn" type="button" title="Show a matching pair for a moment (+3 moves)">💡 Hint</button>
+          <span class="hint-toast" id="hintToast" hidden>+3 moves</span>
+        </span>
+        <button class="chip primary" id="newGameBtn" type="button">New Game</button>
+      </div>
+      <p id="statusText" class="hint-text" aria-live="polite">Tap two cards to find a pair.</p>
+      <div id="cardBoard" class="card-board"></div>
+      <noscript><p class="hint-text">The Tea Party Matching Game needs JavaScript turned on to play.</p></noscript>
+    </section>
+
+    <section class="content scores-panel" aria-labelledby="scoresTitle">
+      <h2 id="scoresTitle">🏆 Your best games</h2>
+      <p class="scores-sub" id="scoresSub">Types of Tea · Regular</p>
+      <ol id="scoreList" class="score-list"></ol>
+      <p class="scores-note">Your best five games are saved on this device only.</p>
+    </section>
+
+    <section class="content">
+      <details class="fold">
+        <summary><h2>How to play the Tea Party Matching Game</h2></summary>
+        <p>The Tea Party Matching Game is a free tea memory game you play right in your browser.</p>
+        <ul>
+          <li>Tap a card to flip it, then tap a second card.</li>
+          <li>If the two cards match, they stay face up. If not, they flip back over.</li>
+          <li><strong>Types of Tea</strong>: match two cards of the same tea.</li>
+          <li><strong>Benefits of Tea</strong>: match each tea to what it's known for.</li>
+          <li><strong>Easier</strong> shows every card face up, so you just find the pairs.</li>
+          <li>Stuck? <strong>Hint</strong> shows one pair for a moment and adds 3 moves.</li>
+          <li>Find all 8 pairs in as few moves as you can.</li>
+        </ul>
+      </details>
+      <details class="fold">
+        <summary><h3>The teas and what they're known for</h3></summary>
+        <ul id="benefitList">
+          <li><strong>Mint Green</strong>: A gentle energy boost</li>
+          <li><strong>Christmas Cranberry</strong>: May support heart health</li>
+          <li><strong>Rooibos Herbal</strong>: May help support healthy skin</li>
+          <li><strong>Peppermint Herbal</strong>: May help ease headaches</li>
+          <li><strong>Hibiscus Herbal</strong>: May support healthy blood pressure</li>
+          <li><strong>Rose Garden Herbal</strong>: Helps you relax</li>
+          <li><strong>Classic Chai Black</strong>: May help with digestion</li>
+          <li><strong>Grandma&#39;s Candy</strong>: Cozy comfort with antioxidants</li>
+        </ul>
+        <p class="small-print">Just for fun, not medical advice.</p>
+      </details>
+      <p class="tea-shop">Shop these teas at <a href="https://ateapartyinabox.com/collections/tea-shop">A Tea Party in a Box</a>.</p>
+      <h3>More games to try</h3>
+      <ul>
+        <li><a href="../">Tea Sort Puzzle</a> – pour the tea until every cup holds one kind.</li>
+        <li><a href="https://www.nedairfilters.com/games">All Ned Games</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <div data-ned-ads></div>
+  <script async src="https://ads.nedwebservices.com/widget.js"></script>
+
+  <footer class="site-footer wrap">
+    <nav aria-label="Footer">
+      <a href="../about.html">About</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="https://www.nedairfilters.com/games">Ned Games</a>
+      <a href="https://www.nedairfilters.com/product/tipsanddonations/61">Donate</a>
+      <a href="#" id="shareBtn">Share</a>
+      <a href="https://www.nedairfilters.com">NED Air Filters</a>
+    </nav>
+    <p>Tea Party Matching Game · Built by Ned Games · 2026</p>
+  </footer>
+
+  <div class="overlay" id="winOverlay" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+    <div class="modal">
+      <h2 id="winTitle">Tea-rrific! 🎉</h2>
+      <p id="winSummary"></p>
+      <p id="winBest" class="win-best" hidden></p>
+      <form id="nameForm" class="name-form">
+        <label for="nameInput">Your name for your best games (optional):</label>
+        <div class="name-row">
+          <input id="nameInput" type="text" maxlength="20" placeholder="Your name" autocomplete="nickname">
+          <button class="chip primary" type="submit">Save</button>
+        </div>
+      </form>
+      <div class="actions">
+        <button class="chip primary" id="playAgainBtn" type="button">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+  <script src="matching.js?v=1"></script>
+</body>
+</html>
