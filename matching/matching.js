@@ -30,7 +30,7 @@
     tagline: $("modeTagline"), scoreList: $("scoreList"), scoresSub: $("scoresSub"),
     win: $("winOverlay"), winSummary: $("winSummary"), winBest: $("winBest"),
     nameForm: $("nameForm"), nameInput: $("nameInput"), playAgain: $("playAgainBtn"),
-    share: $("shareBtn"), replay: $("replayPairsBtn"), benefitList: $("benefitList"), confetti: $("confetti")
+    share: $("shareBtn"), closeX: $("closeWinBtn"), benefitList: $("benefitList"), confetti: $("confetti")
   };
 
   var mode = store.get("tpm-mode", "types");
@@ -223,22 +223,19 @@
     showToken++;
     el.board.querySelectorAll(".showcase").forEach(function (n) { n.classList.remove("showcase"); });
   }
-  function showcase(done) {
+  // Loops through the pairs until the player starts a new game
+  function showcase() {
     var token = ++showToken;
     var order = [];
-    cards.forEach(function (c, i) { if (order.indexOf(c.pair) < 0) order.push(c.pair); });
+    cards.forEach(function (c) { if (order.indexOf(c.pair) < 0) order.push(c.pair); });
     var step = 0;
     (function next() {
       if (token !== showToken) return;
       el.board.querySelectorAll(".showcase").forEach(function (n) { n.classList.remove("showcase"); });
-      if (step >= order.length) {
-        el.status.textContent = "Remember where they were for next time!";
-        if (done) done();
-        return;
-      }
-      var p = order[step++], t = TEAS[p];
+      var p = order[step % order.length], t = TEAS[p];
+      step++;
       cards.forEach(function (c, i) { if (c.pair === p) el.board.children[i].classList.add("showcase"); });
-      el.status.textContent = "Pair " + step + " of " + PAIRS + ": " + t.name + (mode === "benefits" ? " + " + t.benefit : "");
+      el.status.textContent = "Pair " + (((step - 1) % order.length) + 1) + " of " + PAIRS + ": " + t.name + (mode === "benefits" ? " + " + t.benefit : "");
       setTimeout(next, SHOW_MS);
     })();
   }
@@ -251,21 +248,17 @@
     lastResult = { saved: false };
     el.hint.disabled = true;
     setTimeout(function () {
-      el.status.textContent = "You did it! Here are all " + PAIRS + " pairs.";
-      setTimeout(function () {
-        showcase(function () {
-          el.winSummary.textContent = "You found all " + PAIRS + " pairs in " + moves + " moves and " + fmt(seconds) + ".";
-          el.winBest.hidden = !wouldPlace;
-          el.winBest.textContent = isBest ? "🏆 That's your best game yet!" : "That's one of your top 5 games!";
-          el.nameForm.hidden = !wouldPlace;
-          el.nameInput.value = store.get("tpm-name", "");
-          el.win.classList.add("open");
-          confetti();
-          if (wouldPlace) setTimeout(function () { el.nameInput.focus(); }, 50);
-          else el.playAgain.focus();
-        });
-      }, 700);
-    }, 400);
+      showcase();
+      el.winSummary.textContent = "You found all " + PAIRS + " pairs in " + moves + " moves and " + fmt(seconds) + ".";
+      el.winBest.hidden = !wouldPlace;
+      el.winBest.textContent = isBest ? "🏆 That's your best game yet!" : "That's one of your top 5 games!";
+      el.nameForm.hidden = !wouldPlace;
+      el.nameInput.value = store.get("tpm-name", "");
+      el.win.classList.add("open");
+      confetti();
+      if (wouldPlace) setTimeout(function () { el.nameInput.focus(); }, 50);
+      else el.playAgain.focus();
+    }, 500);
   }
 
   function closeWin() {
@@ -330,7 +323,7 @@
   el.hint.addEventListener("click", hint);
   el.newGame.addEventListener("click", newGame);
   el.playAgain.addEventListener("click", newGame);
-  el.replay.addEventListener("click", function () { closeWin(); showcase(); });
+  el.closeX.addEventListener("click", closeWin);
   el.win.addEventListener("click", function (e) { if (e.target === el.win) closeWin(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && el.win.classList.contains("open")) closeWin(); });
 

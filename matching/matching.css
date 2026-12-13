@@ -63,3 +63,10 @@ a.chip { text-decoration: none; color: var(--ink); display: inline-flex; align-i
   box-shadow: 0 0 0 4px rgba(233,200,90,.85), 0 0 22px 6px rgba(233,200,90,.75); }
 @keyframes showGlow { 0%,100% { box-shadow: 0 0 0 3px rgba(233,200,90,.6), 0 0 8px 2px rgba(233,200,90,.4); } 40%,70% { box-shadow: 0 0 0 5px rgba(233,200,90,.95), 0 0 26px 8px rgba(233,200,90,.85); } }
 @media (prefers-reduced-motion: reduce) { .mcard.showcase .mcard-front { animation: none; } }
+
+/* Win box close button */
+.modal.win-box { position: relative; padding-top: 30px; }
+.close-x { position: absolute; top: 8px; right: 10px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent;
+  color: var(--ink-soft); font-size: 30px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.close-x:hover { background: var(--bg-2); color: var(--ink); }
+.close-x:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
