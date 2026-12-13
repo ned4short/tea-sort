@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script async src="https://nedtraffic.replit.app/api/tracker.js" data-site="439bd1c2-f72c-4d14-81dc-ada761cb3c0f"></script>
-  <title>Tea Party Matching Game – Free Tea Memory Game Online</title>
+  <title>Tea Matching Game – Free Tea Memory Game Online</title>
   <meta name="description" content="Flip the cards and match pairs of teas, from Classic Chai and Rooibos to Hibiscus and Peppermint. Switch to Benefits of Tea mode to pair each tea with what it's known for. Free in your browser.">
   <link rel="canonical" href="https://teasort.nedwebservices.com/matching/">
   <meta name="theme-color" content="#2f6b4f">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tea Sort Puzzle">
-  <meta property="og:title" content="Tea Party Matching Game">
+  <meta property="og:title" content="Tea Matching Game">
   <meta property="og:description" content="A free tea memory game. Match pairs of teas, or match each tea to what it's known for.">
   <meta property="og:url" content="https://teasort.nedwebservices.com/matching/">
   <meta property="og:image" content="https://teasort.nedwebservices.com/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Tea Party Matching Game">
+  <meta name="twitter:title" content="Tea Matching Game">
   <meta name="twitter:description" content="A free tea memory game. Match pairs of teas, or match each tea to what it's known for.">
   <meta name="twitter:image" content="https://teasort.nedwebservices.com/og-image.png">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -23,14 +23,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap">
   <link rel="stylesheet" href="../style.css?v=15">
-  <link rel="stylesheet" href="matching.css?v=1">
+  <link rel="stylesheet" href="matching.css?v=3">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"VideoGame","name":"Tea Party Matching Game","url":"https://teasort.nedwebservices.com/matching/","description":"Free tea memory game. Match pairs of teas, or match each tea to what it's known for.","genre":"Puzzle","gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","image":"https://teasort.nedwebservices.com/og-image.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Ned Games","url":"https://www.nedairfilters.com/games"}}
+  {"@context":"https://schema.org","@type":"VideoGame","name":"Tea Matching Game","url":"https://teasort.nedwebservices.com/matching/","description":"Free tea memory game. Match pairs of teas, or match each tea to what it's known for.","genre":"Puzzle","gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","image":"https://teasort.nedwebservices.com/og-image.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Ned Games","url":"https://www.nedairfilters.com/games"}}
   </script>
 </head>
 <body>
   <header class="site-header wrap">
-    <h1>Tea Party Matching Game</h1>
+    <h1>Tea Matching Game</h1>
     <p class="tagline" id="modeTagline">Match each pair of tea types</p>
   </header>
 
@@ -58,7 +58,7 @@
       </div>
       <p id="statusText" class="hint-text" aria-live="polite">Tap two cards to find a pair.</p>
       <div id="cardBoard" class="card-board"></div>
-      <noscript><p class="hint-text">The Tea Party Matching Game needs JavaScript turned on to play.</p></noscript>
+      <noscript><p class="hint-text">The Tea Matching Game needs JavaScript turned on to play.</p></noscript>
     </section>
 
     <section class="content scores-panel" aria-labelledby="scoresTitle">
@@ -70,8 +70,8 @@
 
     <section class="content">
       <details class="fold">
-        <summary><h2>How to play the Tea Party Matching Game</h2></summary>
-        <p>The Tea Party Matching Game is a free tea memory game you play right in your browser.</p>
+        <summary><h2>How to play the Tea Matching Game</h2></summary>
+        <p>The Tea Matching Game is a free tea memory game you play right in your browser.</p>
         <ul>
           <li>Tap a card to flip it, then tap a second card.</li>
           <li>If the two cards match, they stay face up. If not, they flip back over.</li>
@@ -80,6 +80,7 @@
           <li><strong>Easier</strong> shows every card face up, so you just find the pairs.</li>
           <li>Stuck? <strong>Hint</strong> shows one pair for a moment and adds 3 moves.</li>
           <li>Find all 8 pairs in as few moves as you can.</li>
+          <li>When you win, each pair lights up in turn so you can remember where they were for next time.</li>
         </ul>
       </details>
       <details class="fold">
@@ -117,7 +118,7 @@
       <a href="#" id="shareBtn">Share</a>
       <a href="https://www.nedairfilters.com">NED Air Filters</a>
     </nav>
-    <p>Tea Party Matching Game · Built by Ned Games · 2026</p>
+    <p>Tea Matching Game · Built by Ned Games · 2026</p>
   </footer>
 
   <div class="overlay" id="winOverlay" role="dialog" aria-modal="true" aria-labelledby="winTitle">
@@ -133,12 +134,13 @@
         </div>
       </form>
       <div class="actions">
+        <button class="chip" id="replayPairsBtn" type="button">👀 See the pairs again</button>
         <button class="chip primary" id="playAgainBtn" type="button">Play Again</button>
       </div>
     </div>
   </div>
 
   <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
-  <script src="matching.js?v=1"></script>
+  <script src="matching.js?v=2"></script>
 </body>
 </html>
